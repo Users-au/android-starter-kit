@@ -1,0 +1,3 @@
+[submodule "vendor/android-client"]
+	path = vendor/android-client
+	url = https://github.com/Users-au/android-client.git
