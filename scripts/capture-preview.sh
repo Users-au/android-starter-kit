@@ -7,6 +7,9 @@ window_path=/sdcard/usersau-starter-window.xml
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
+# Pixel Launcher can show an ANR dialog during cold boots on shared runners.
+adb shell settings put global hide_error_dialogs 1
+adb shell am force-stop com.google.android.apps.nexuslauncher
 adb shell am start -W -n au.users.starter.android/.MainActivity
 
 for attempt in {1..6}; do
@@ -24,5 +27,6 @@ echo "The starter configuration screen did not appear" >&2
 adb exec-out screencap -p > "${preview_path%.png}-failure.png"
 adb shell cat "$window_path" || true
 adb shell dumpsys window | grep -E 'mCurrentFocus=|mFocusedApp=' || true
+adb logcat -b events -d -s am_anr
 adb logcat -b crash -d
 exit 1
