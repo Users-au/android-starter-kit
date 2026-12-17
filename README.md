@@ -21,14 +21,14 @@ The app opens your Users.au sign-in page in a browser Custom Tab when available.
    ```
 
 2. Open the project in Android Studio using JDK 17 and Android SDK Platform 35. Run the **app** configuration on a device or emulator with a browser.
-3. In Users.au, ask your project administrator to provision a public OAuth authorization-code client. Register the callback exactly as shown below.
+3. In your Users.au project, open **Connected applications (OAuth)** and create an **Android** application. Use `au.users.starter.android` as the application ID and register the callback shown below.
 4. In the app, enter your project's primary HTTPS URL and the public client ID. Choose **Sign in**.
 
 ```text
 au.users.starter.android:/oauth/callback
 ```
 
-The app remembers the project URL and public client ID. Session tokens are kept in memory. If you change the callback scheme, update `SignInModel.kt`, the manifest placeholder in `app/build.gradle.kts`, and the callback registered in Users.au.
+The app remembers the project URL and public client ID. Session tokens are kept in memory. If you change `applicationId`, update the registration in Users.au. If you change the callback scheme, update `SignInModel.kt`, the manifest placeholder in `app/build.gradle.kts`, and the callback registered in Users.au.
 
 ## Build and preview
 
