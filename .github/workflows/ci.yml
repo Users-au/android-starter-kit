@@ -54,3 +54,9 @@ jobs:
           name: android-starter-preview
           path: ${{ runner.temp }}/android-starter.png
           if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure() && github.event_name == 'push'
+        with:
+          name: android-starter-preview-failure
+          path: ${{ runner.temp }}/android-starter-failure.png
+          if-no-files-found: ignore
