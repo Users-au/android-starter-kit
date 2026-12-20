@@ -8,6 +8,8 @@
 
 [![CI](https://img.shields.io/github/actions/workflow/status/Users-au/android-starter-kit/ci.yml?branch=main&style=flat-square)](https://github.com/Users-au/android-starter-kit/actions/workflows/ci.yml) [![MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
+<img src="https://docs.users.au/images/integrations/android.svg" width="650" alt="Android phone displaying Users.au sign-in in a browser Custom Tab">
+
 </div>
 
 The app opens your Users.au sign-in page in a browser Custom Tab when available. After login it displays the UserInfo profile and lets you refresh or end the session. Gradle includes a pinned checkout of the official Android SDK.
